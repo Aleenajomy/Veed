@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Veedu | വീട് — Grandmother's Kitchen</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600&family=Noto+Sans+Malayalam:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app">
+    <!-- Header -->
+    <header class="header">
+      <div class="header__brand">
+        <h1 class="header__title">Veedu <span class="header__malayalam">വീട്</span></h1>
+        <p class="header__subtitle">Grandmother's Kitchen</p>
+      </div>
+    </header>
+
+    <main class="main">
+      <!-- Sound Mixer Section -->
+      <section class="mixer" aria-label="Ambient Sound Mixer">
+        <div class="mixer__header">
+          <h2 class="section-title">Kitchen Ambience</h2>
+          <p class="section-desc">Layer the sounds of home. Close your eyes and you're there.</p>
+        </div>
+
+        <!-- Preset Buttons -->
+        <div class="mixer__presets">
+          <button class="preset-btn" data-preset="morning">Morning Chai</button>
+          <button class="preset-btn" data-preset="sundayLunch">Sunday Lunch</button>
+          <button class="preset-btn" data-preset="monsoon">Monsoon Evening</button>
+          <button class="preset-btn" data-preset="silent">Silent</button>
+        </div>
+
+        <!-- Sound Sliders -->
+        <div class="mixer__sliders">
+          <div class="slider-track" data-sound="cooker">
+            <label class="slider-track__label">
+              <span class="slider-track__icon">🫕</span>
+              <span class="slider-track__name">Pressure Cooker</span>
+            </label>
+            <input type="range" min="0" max="100" value="0" class="slider-track__input" aria-label="Pressure Cooker volume">
+            <span class="slider-track__value">0%</span>
+          </div>
+
+          <div class="slider-track" data-sound="chopping">
+            <label class="slider-track__label">
+              <span class="slider-track__icon">🔪</span>
+              <span class="slider-track__name">Chopping</span>
+            </label>
+            <input type="range" min="0" max="100" value="0" class="slider-track__input" aria-label="Chopping volume">
+            <span class="slider-track__value">0%</span>
+          </div>
+
+          <div class="slider-track" data-sound="rain">
+            <label class="slider-track__label">
+              <span class="slider-track__icon">🌧️</span>
+              <span class="slider-track__name">Rain on Roof</span>
+            </label>
+            <input type="range" min="0" max="100" value="0" class="slider-track__input" aria-label="Rain volume">
+            <span class="slider-track__value">0%</span>
+          </div>
+
+          <div class="slider-track" data-sound="bells">
+            <label class="slider-track__label">
+              <span class="slider-track__icon">🔔</span>
+              <span class="slider-track__name">Temple Bells</span>
+            </label>
+            <input type="range" min="0" max="100" value="0" class="slider-track__input" aria-label="Temple Bells volume">
+            <span class="slider-track__value">0%</span>
+          </div>
+
+          <div class="slider-track" data-sound="tadka">
+            <label class="slider-track__label">
+              <span class="slider-track__icon">🍳</span>
+              <span class="slider-track__name">Tadka Sizzle</span>
+            </label>
+            <input type="range" min="0" max="100" value="0" class="slider-track__input" aria-label="Tadka Sizzle volume">
+            <span class="slider-track__value">0%</span>
+          </div>
+
+          <div class="slider-track" data-sound="vessels">
+            <label class="slider-track__label">
+              <span class="slider-track__icon">🍲</span>
+              <span class="slider-track__name">Vessels & Utensils</span>
+            </label>
+            <input type="range" min="0" max="100" value="0" class="slider-track__input" aria-label="Vessels volume">
+            <span class="slider-track__value">0%</span>
+          </div>
+
+          <div class="slider-track" data-sound="fan">
+            <label class="slider-track__label">
+              <span class="slider-track__icon">🌀</span>
+              <span class="slider-track__name">Ceiling Fan</span>
+            </label>
+            <input type="range" min="0" max="100" value="0" class="slider-track__input" aria-label="Ceiling Fan volume">
+            <span class="slider-track__value">0%</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Recipe Section -->
+      <section class="recipes" aria-label="Recipe Explorer">
+        <div class="recipes__header">
+          <h2 class="section-title">Today's Recipe</h2>
+          <p class="section-desc">A new dish from grandmother's notebook, every day.</p>
+        </div>
+
+        <!-- Recipe of the Day Card -->
+        <div class="recipe-card recipe-card--featured" id="recipe-of-the-day">
+          <!-- Populated by JS -->
+        </div>
+
+        <!-- Recipe Browser -->
+        <div class="recipes__browser">
+          <h3 class="recipes__browser-title">Browse All Recipes</h3>
+          <div class="recipes__filters">
+            <button class="filter-btn active" data-region="all">All</button>
+            <button class="filter-btn" data-region="kerala">Kerala</button>
+            <button class="filter-btn" data-region="tamil-nadu">Tamil Nadu</button>
+            <button class="filter-btn" data-region="karnataka">Karnataka</button>
+            <button class="filter-btn" data-region="andhra">Andhra</button>
+            <button class="filter-btn" data-region="north">North India</button>
+          </div>
+          <div class="recipes__grid" id="recipes-grid">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Recipe Detail Modal -->
+    <div class="modal" id="recipe-modal" hidden>
+      <div class="modal__backdrop"></div>
+      <div class="modal__content">
+        <button class="modal__close" aria-label="Close recipe">&times;</button>
+        <div class="modal__body" id="modal-body">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </div>
+
+    <footer class="footer">
+      <p>Made with love, like grandmother would. <span class="footer__malayalam">സ്നേഹത്തോടെ</span></p>
+    </footer>
+  </div>
+
+  <script src="js/recipes.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
